@@ -1,13 +1,157 @@
+/* NearEngin — Dark Editorial
+   Custom styles layered over the Digital Garden template.
+   Keep site-specific overrides in this file so template updates remain safe. */
+
 body {
-    /***
-      ADD YOUR CUSTOM STYLING HERE. (INSIDE THE body {...} section.)
-      IT WILL TAKE PRECEDENCE OVER THE STYLING IN THE STYLE.CSS FILE.
-   ***/
-    //  background-color: white;
-    //  .content {
-    //   font-size: 14px;
-    //  }
-    //  h1 {
-    //   color: black;
-    //  }
+  --background-primary: #101010;
+  --background-primary-alt: #151515;
+  --background-secondary: #191919;
+  --background-secondary-alt: #202020;
+  --text-normal: #e5e5e5;
+  --text-muted: #929292;
+  --text-faint: #666666;
+  --text-accent: #c8c8c8;
+  --text-accent-hover: #ffffff;
+  --link-color: #c8c8c8;
+  --link-color-hover: #ffffff;
+  --interactive-accent: #bdbdbd;
+  --interactive-accent-hover: #eeeeee;
+  --background-modifier-border: #303030;
+  --background-modifier-hover: #242424;
+  --dg-content-max-width: 760px;
+  --dg-content-margin-top: 76px;
+  --dg-content-margin-top-mobile: 42px;
+  --dg-content-font-size: 17px;
+  --dg-content-line-height: 1.8;
+  --dg-sidebar-max-width: 290px;
+  --dg-sidebar-gap: 54px;
+
+  background: #101010;
+  color: #e5e5e5;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.005em;
+}
+
+/* Editorial heading system */
+body h1,
+body h2,
+body h3,
+body h4,
+body .page-title {
+  color: #f2f2f2;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+body h1 {
+  font-size: clamp(2.35rem, 6vw, 4.25rem);
+  margin-bottom: 1.25rem;
+}
+
+body h2 {
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  margin-top: 2.8em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid #292929;
+}
+
+body h3 {
+  font-size: 1.35rem;
+  margin-top: 2em;
+}
+
+body p,
+body li {
+  line-height: 1.85;
+}
+
+body a,
+body .internal-link,
+body .external-link {
+  color: #c8c8c8;
+  text-decoration-color: #555555;
+  text-underline-offset: 0.2em;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+body a:hover,
+body .internal-link:hover,
+body .external-link:hover {
+  color: #ffffff;
+  text-decoration-color: #bdbdbd;
+}
+
+body hr {
+  border: 0;
+  border-top: 1px solid #303030;
+  margin: 2.5rem 0;
+}
+
+body blockquote {
+  border-left: 2px solid #777777;
+  background: #171717;
+  color: #bdbdbd;
+  margin: 1.8rem 0;
+  padding: 0.9rem 1.25rem;
+}
+
+body code {
+  color: #dedede;
+  background: #202020;
+  border: 1px solid #303030;
+  border-radius: 4px;
+  padding: 0.12em 0.35em;
+}
+
+body pre {
+  background: #151515;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  padding: 1.1rem;
+  overflow-x: auto;
+}
+
+body img {
+  border-radius: 5px;
+}
+
+body ::selection {
+  color: #101010;
+  background: #d0d0d0;
+}
+
+/* Quiet, consistent surfaces */
+body input,
+body button,
+body select {
+  border-color: #333333;
+  border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+  body {
+    --dg-content-font-size: 16px;
+    --dg-content-margin-top: 42px;
+    --dg-content-margin-top-mobile: 30px;
+  }
+
+  body h1 {
+    font-size: clamp(2.2rem, 12vw, 3.2rem);
+  }
+
+  body h2 {
+    margin-top: 2.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body *,
+  body *::before,
+  body *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
