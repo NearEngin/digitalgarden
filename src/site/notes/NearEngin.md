@@ -2,6 +2,7 @@
 title: NearEngin
 dg-publish: true
 dg-home: true
+dg-publish: true
 ---
 
 # NEAR ENGIN
