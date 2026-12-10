@@ -1,4 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/testing/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/testing/","tags":["gardenEntry"],"dg-note-properties":{}}
 ---
 
+hello there
