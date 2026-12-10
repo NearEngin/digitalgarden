@@ -1,0 +1,29 @@
+{# Home page index. Tag a note engineering, software, research or project to list it under that section. #}
+{% set sections = [
+  ["engineering", "Engineering", "Electronics, embedded systems, sensors and hardware experiments."],
+  ["software", "Software", "Programming, software testing, development tools and computer science."],
+  ["research", "Research and ideas", "AI, TinyML, technical reading and unfinished thoughts."],
+  ["project", "Projects", "Things built, tested, documented and improved."]
+] %}
+<div class="ne-home">
+  <h2>The garden</h2>
+  {% for s in sections %}
+  <section class="ne-row">
+    <h3>{{ s[1] }}</h3>
+    <div>
+      <p>{{ s[2] }}</p>
+      <ul>
+        {% for n in collections.note %}{% if n.data.tags and s[0] in n.data.tags and "gardenEntry" not in n.data.tags %}
+        <li><a class="internal-link" href="{{ n.url }}">{{ n.data.title or n.fileSlug }}</a></li>
+        {% endif %}{% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endfor %}
+  <h2>All notes</h2>
+  <ul class="ne-all">
+    {% for n in collections.note %}{% if "gardenEntry" not in n.data.tags %}
+    <li><a class="internal-link" href="{{ n.url }}">{{ n.data.title or n.fileSlug }}</a></li>
+    {% endif %}{% endfor %}
+  </ul>
+</div>
